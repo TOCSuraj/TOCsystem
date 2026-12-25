@@ -1,0 +1,11 @@
+backend>app>database.py
+
+Setting	Purpose
+pool_pre_ping=True	Checks connections before using them
+pool_size=5	Maintains up to five persistent pooled connections
+max_overflow=10	Allows additional connections during high demand
+pool_recycle=1800	Recycles older connections when checked out
+expire_on_commit=False	Keeps loaded attributes accessible after commit
+with SessionLocal()	Automatically closes the session
+"os.environ[""DATABASE_URL""]"	Fails immediately if configuration is missing
+These pool values are reasonable starting points for PostgreSQL, not universal production settings. Adjust them according to your database connection limits and number of API workers.
